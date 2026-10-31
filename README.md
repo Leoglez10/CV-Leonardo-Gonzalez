@@ -10,6 +10,8 @@ Portafolio profesional interactivo de Leonardo Elías González Rangel, enfocado
 
 </div>
 
+> 🇬🇧 **In English:** My interactive portfolio and CV, built with React, TypeScript and GSAP ScrollTrigger, with an SVG plotter that draws a tech path as you scroll.
+
 ## Qué contiene
 
 La página organiza el perfil en siete secciones:
