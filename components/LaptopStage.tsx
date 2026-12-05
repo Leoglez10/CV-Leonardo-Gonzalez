@@ -10,15 +10,16 @@ const PAPER = '#f4f0e7';
 const COBALT = '#1746e0';
 const ORANGE = '#ff4d00';
 
+// Each layer is a real job from `experiences` in data.ts; keep them in sync.
 const layers = [
-  { name: 'Interfaz', text: 'Lo que la persona ve y toca.', color: COBALT },
-  { name: 'Lógica', text: 'Las reglas que hacen que funcione.', color: ORANGE },
-  { name: 'Datos', text: 'Lo que se guarda y no se puede perder.', color: INK },
-  { name: 'Infraestructura', text: 'Dónde corre y cómo llega a producción.', color: '#4e4b45' },
+  { name: 'Guanajuato Nos Une', tag: 'Interfaz', text: 'Hice el frontend de guanajuatonosune.org para el gobierno de Guanajuato: formularios y captura ciudadana. Salió mencionado en un periódico local.', color: COBALT },
+  { name: 'Nexplea', tag: 'Lógica', text: 'Construí su sistema de reportes socioeconómicos para recursos humanos: acceso con usuario, autoguardado en la nube y PDF.', color: ORANGE },
+  { name: 'Preparatoria 15', tag: 'Datos', text: 'En mi servicio social hice un sistema de inventario y otro de préstamo de equipos de cómputo.', color: INK },
+  { name: 'Del equipo al contenedor', tag: 'Infraestructura', text: 'Reparé hardware y software de la comunidad escolar, y en Nexplea desplegué con Docker.', color: '#4e4b45' },
 ];
 
 const captions = [
-  { name: 'Un solo sistema', text: 'Desplázate para abrirlo.' },
+  { name: 'Soy Leo', text: 'Estudio Ingeniería en Computación en Guadalajara. Abre mi laptop: adentro está lo que he construido.' },
   ...layers,
   ...latestProjects.map((project) => ({ name: project.title, text: project.description, url: project.url })),
 ];
@@ -51,7 +52,7 @@ function layerTexture(index: number) {
   g.fillStyle = g.strokeStyle = PAPER;
   g.lineWidth = 4;
   g.font = '600 34px "IBM Plex Mono", monospace';
-  g.fillText(layers[index].name.toUpperCase(), 32, 60);
+  g.fillText(layers[index].tag.toUpperCase(), 32, 60);
   if (index === 0) {
     g.strokeRect(32, 100, 576, 80);
     [0, 1, 2].forEach((i) => g.strokeRect(32 + i * 198, 210, 180, 170));
@@ -84,8 +85,8 @@ function canvasTexture(width: number, height: number, draw: (g: CanvasRenderingC
   return texture;
 }
 
-/** An editor window for the laptop screen. */
-const editorTexture = () =>
+/** A terminal window for the laptop screen. */
+const terminalTexture = () =>
   canvasTexture(790, 510, (g) => {
     g.fillStyle = '#0d1117';
     g.fillRect(0, 0, 790, 510);
@@ -95,11 +96,11 @@ const editorTexture = () =>
       g.arc(28 + i * 26, 26, 8, 0, Math.PI * 2);
       g.fill();
     });
-    const lines = ['const sistema = {', '  interfaz: "React",', '  logica: "TypeScript · Rust",', '  datos: "SQLite · Supabase",', '  infraestructura: "Docker",', '};', '', 'construir(sistema);'];
-    g.font = '500 28px "IBM Plex Mono", monospace';
+    const lines = ['$ whoami', 'Leonardo González · Guadalajara', '', '$ ls trabajo/', 'guanajuato-nos-une   nexplea', 'preparatoria-15', '', '$ ls proyectos/', 'finanzas  nubi  agent-skills'];
+    g.font = '500 30px "IBM Plex Mono", monospace';
     lines.forEach((line, i) => {
-      g.fillStyle = i === 0 || i === 7 ? '#ff8a5c' : '#c9d1d9';
-      g.fillText(line, 40, 100 + i * 48);
+      g.fillStyle = line.startsWith('$') ? '#ff8a5c' : '#c9d1d9';
+      g.fillText(line, 36, 90 + i * 46);
     });
   });
 
@@ -149,7 +150,7 @@ function buildScene(onTextureLoad: () => void) {
   bezel.rotation.x = Math.PI / 2;
   bezel.position.y = -0.052;
   lid.add(bezel);
-  const screenMaterial = new THREE.MeshBasicMaterial({ map: editorTexture() });
+  const screenMaterial = new THREE.MeshBasicMaterial({ map: terminalTexture() });
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.95, 2.55), screenMaterial);
   screen.rotation.x = Math.PI / 2;
   screen.position.y = -0.056;
@@ -341,6 +342,7 @@ export default function LaptopStage() {
         <div className="laptop-caption" key={current.name}>
           <span>{String(caption + 1).padStart(2, '0')} / {String(captions.length).padStart(2, '0')}</span>
           <h2>{current.name}</h2>
+          {'tag' in current && <small>{current.tag}</small>}
           <p>{current.text}</p>
           {'url' in current && <a href={current.url} target="_blank" rel="noreferrer">Ver proyecto ↗</a>}
         </div>

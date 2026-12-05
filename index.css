@@ -383,6 +383,7 @@ main { overflow-x: clip; }
 .laptop-caption { position: absolute; left: max(16px, calc((100vw - var(--page)) / 2)); bottom: clamp(20px, 7vh, 80px); width: min(360px, calc(100vw - 32px)); padding: 20px 22px; background: var(--paper); border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--cobalt); animation: caption-in 350ms ease both; }
 .laptop-caption span { color: var(--orange); font: 600 10px/1 "IBM Plex Mono", monospace; }
 .laptop-caption h2 { margin: 10px 0 8px; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1; letter-spacing: -0.05em; }
+.laptop-caption small { display: block; margin-bottom: 8px; color: var(--cobalt); font: 600 10px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 .laptop-caption p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
 .laptop-caption a { display: inline-block; margin-top: 14px; font: 650 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 @keyframes caption-in { from { opacity: 0; transform: translateY(14px); } }
