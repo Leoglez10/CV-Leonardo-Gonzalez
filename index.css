@@ -455,6 +455,13 @@ html[data-blueprint="on"] .plot-bracket { stroke: var(--cobalt); }
 .timeline article ul { margin: 0; padding: 0; list-style: none; color: var(--ink-soft); line-height: 1.55; }
 .timeline article ul li { position: relative; padding-left: 18px; margin-bottom: 10px; }
 .timeline article ul li::before { content: "+"; position: absolute; left: 0; color: var(--orange); }
+/* Meta | company + role | bullets. Without explicit cells the list wraps under the meta column. */
+@media (min-width: 1101px) {
+  .timeline-meta { grid-area: 1 / 1; }
+  .timeline article h3 { grid-area: 1 / 2; }
+  .timeline .role { grid-area: 2 / 2; margin-top: -26px; }
+  .timeline article > ul { grid-area: 1 / 3 / span 2; }
+}
 
 .work-heading { display: grid; grid-template-columns: 1fr minmax(250px, 0.38fr); gap: 90px; max-width: none; align-items: end; }
 .work-heading > p { margin: 0; color: var(--ink-soft); line-height: 1.6; }
@@ -515,6 +522,7 @@ html[data-blueprint="on"] .plot-bracket { stroke: var(--cobalt); }
 .featured:nth-child(even) .featured-shot { order: 1; }
 .featured-ghost { position: absolute; left: 0; top: -0.7em; color: transparent; -webkit-text-stroke: 1px var(--line); font-size: clamp(4rem, 13vw, 12rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; pointer-events: none; }
 .featured-shot { position: relative; display: block; border: 1px solid var(--ink); background: var(--paper-deep); box-shadow: 16px 16px 0 var(--cobalt); }
+.featured-shot { width: 100%; max-width: calc(66vh * 1.6); justify-self: center; }
 .featured-shot img { width: 100%; height: auto; }
 .featured-copy { position: relative; padding: 0; }
 .project-card { background: color-mix(in srgb, var(--paper) 90%, white); border: 1px solid var(--ink); overflow: hidden; }
