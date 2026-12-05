@@ -377,15 +377,14 @@ html[data-blueprint="on"] .scroll-dog { color: var(--cobalt); }
 
 main { overflow-x: clip; }
 .backdrop-3d { position: fixed; z-index: -1; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
-.laptop-stage { height: 800vh; border-top: 1px solid var(--ink); }
+.laptop-stage { height: 560vh; border-top: 1px solid var(--ink); }
 .laptop-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .laptop-pin canvas { display: block; width: 100%; height: 100%; }
 .laptop-caption { position: absolute; left: max(16px, calc((100vw - var(--page)) / 2)); bottom: clamp(20px, 7vh, 80px); width: min(360px, calc(100vw - 32px)); padding: 20px 22px; background: var(--paper); border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--cobalt); animation: caption-in 350ms ease both; }
 .laptop-caption span { color: var(--orange); font: 600 10px/1 "IBM Plex Mono", monospace; }
 .laptop-caption h2 { margin: 10px 0 8px; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1; letter-spacing: -0.05em; }
-.laptop-caption small { display: block; margin-bottom: 8px; color: var(--cobalt); font: 600 10px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 .laptop-caption p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
-.laptop-caption a { display: inline-block; margin-top: 14px; font: 650 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
+.laptop-caption a { display: inline-block; margin: 14px 18px 0 0; font: 650 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 @keyframes caption-in { from { opacity: 0; transform: translateY(14px); } }
 .content-section { position: relative; min-height: 100vh; padding-block: clamp(80px, 9vw, 130px); border-top: 1px solid var(--line); }
 section[data-reveal="ready"] > * {

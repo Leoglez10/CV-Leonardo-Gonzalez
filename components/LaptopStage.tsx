@@ -10,18 +10,19 @@ const PAPER = '#f4f0e7';
 const COBALT = '#1746e0';
 const ORANGE = '#ff4d00';
 
-// Each layer is a real job from `experiences` in data.ts; keep them in sync.
+// Slabs are labels only: the jobs themselves are told once, in #experience.
 const layers = [
-  { name: 'Guanajuato Nos Une', tag: 'Interfaz', text: 'Hice el frontend de guanajuatonosune.org para el gobierno de Guanajuato: formularios y captura ciudadana. Salió mencionado en un periódico local.', color: COBALT },
-  { name: 'Nexplea', tag: 'Lógica', text: 'Construí su sistema de reportes socioeconómicos para recursos humanos: acceso con usuario, autoguardado en la nube y PDF.', color: ORANGE },
-  { name: 'Preparatoria 15', tag: 'Datos', text: 'En mi servicio social hice un sistema de inventario y otro de préstamo de equipos de cómputo.', color: INK },
-  { name: 'Del equipo al contenedor', tag: 'Infraestructura', text: 'Reparé hardware y software de la comunidad escolar, y en Nexplea desplegué con Docker.', color: '#4e4b45' },
+  { tag: 'Interfaz', color: COBALT },
+  { tag: 'Lógica', color: ORANGE },
+  { tag: 'Datos', color: INK },
+  { tag: 'Infraestructura', color: '#4e4b45' },
 ];
 
+// The three projects live here only; FeaturedProjects is the no-3D fallback.
 const captions = [
   { name: 'Soy Leo', text: 'Estudio Ingeniería en Computación en Guadalajara. Abre mi laptop: adentro está lo que he construido.' },
-  ...layers,
-  ...latestProjects.map((project) => ({ name: project.title, text: project.description, url: project.url })),
+  { name: 'Todas las capas', text: 'He trabajado en interfaz, lógica, datos e infraestructura. Abajo, en Experiencia, cuento dónde.' },
+  ...latestProjects.map((project) => ({ name: project.title, text: project.description, url: project.url, repo: project.repo })),
 ];
 
 /** 0 before `from`, 1 after `to`, eased in between. */
@@ -34,11 +35,8 @@ const PROJECT_LENGTH = (1 - PROJECTS_START) / latestProjects.length;
 
 function captionAt(p: number) {
   if (p < LAYERS[0]) return 0;
-  if (p < PROJECTS_START) {
-    const step = (PROJECTS_START - LAYERS[0]) / layers.length;
-    return 1 + Math.min(layers.length - 1, Math.floor((p - LAYERS[0]) / step));
-  }
-  return 1 + layers.length + Math.min(latestProjects.length - 1, Math.floor((p - PROJECTS_START) / PROJECT_LENGTH));
+  if (p < PROJECTS_START) return 1;
+  return 2 + Math.min(latestProjects.length - 1, Math.floor((p - PROJECTS_START) / PROJECT_LENGTH));
 }
 
 /** Schematic drawn on each slab, so no extra assets are needed. */
@@ -96,7 +94,7 @@ const terminalTexture = () =>
       g.arc(28 + i * 26, 26, 8, 0, Math.PI * 2);
       g.fill();
     });
-    const lines = ['$ whoami', 'Leonardo González · Guadalajara', '', '$ ls trabajo/', 'guanajuato-nos-une   nexplea', 'preparatoria-15', '', '$ ls proyectos/', 'finanzas  nubi  agent-skills'];
+    const lines = ['$ whoami', 'Leonardo González', 'Ingeniería en Computación', 'Guadalajara, MX'];
     g.font = '500 30px "IBM Plex Mono", monospace';
     lines.forEach((line, i) => {
       g.fillStyle = line.startsWith('$') ? '#ff8a5c' : '#c9d1d9';
@@ -205,9 +203,7 @@ function buildScene(onTextureLoad: () => void) {
       const order = layers.length - 1 - index;
       slab.visible = spread > 0.01;
       slab.position.set(0, 0.15 + spread * (0.55 + order * 0.72), spread * 0.35);
-      const active = captionAt(p) === index + 1;
-      slab.scale.setScalar(active ? 1.08 : 1);
-      materials.forEach((material) => (material.opacity = Math.min(1, spread * 3) * (active ? 1 : 0.55)));
+      materials.forEach((material) => (material.opacity = Math.min(1, spread * 3) * 0.9));
     });
     // The lid backs away so the stack reads clearly.
     hinge.position.z = -1.4 - spread * 0.9;
@@ -342,9 +338,13 @@ export default function LaptopStage() {
         <div className="laptop-caption" key={current.name}>
           <span>{String(caption + 1).padStart(2, '0')} / {String(captions.length).padStart(2, '0')}</span>
           <h2>{current.name}</h2>
-          {'tag' in current && <small>{current.tag}</small>}
           <p>{current.text}</p>
-          {'url' in current && <a href={current.url} target="_blank" rel="noreferrer">Ver proyecto ↗</a>}
+          {'url' in current && (
+            <>
+              <a href={current.url} target="_blank" rel="noreferrer">Ver proyecto ↗</a>
+              <a href={current.repo} target="_blank" rel="noreferrer">Código ↗</a>
+            </>
+          )}
         </div>
       </div>
     </section>

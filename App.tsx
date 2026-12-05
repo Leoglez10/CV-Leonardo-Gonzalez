@@ -28,6 +28,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const LaptopStage = lazy(() => import('./components/LaptopStage'));
 const Backdrop3D = lazy(() => import('./components/Backdrop3D'));
 const allowsMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The projects are shown once: in the 3D stage, or as plain panels without it.
+const has3D = allowsMotion && Boolean(document.createElement('canvas').getContext('webgl2'));
 
 const navItems = [
   ['Perfil', 'profile'],
@@ -342,7 +344,7 @@ function App() {
           </div>
         </section>
 
-        {allowsMotion && (
+        {has3D && (
           <Suspense fallback={null}>
             <LaptopStage />
           </Suspense>
@@ -404,7 +406,7 @@ function App() {
             <p>No colecciono demos. Cada cosa que construyo salió de una necesidad concreta: una preparatoria que llevaba su inventario en papel, un proceso de selección que tardaba días, un gobierno que necesitaba escuchar a sus ciudadanos.</p>
           </div>
 
-          <FeaturedProjects />
+          {!has3D && <FeaturedProjects />}
 
           <div className="work-stage">
             <aside className="work-rail" aria-hidden="true">
