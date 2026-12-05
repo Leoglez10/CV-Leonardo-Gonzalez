@@ -20,11 +20,13 @@ import StackTerminal from './components/StackTerminal';
 import EducationAxis from './components/EducationAxis';
 import PatchBay from './components/PatchBay';
 import FeaturedProjects from './components/FeaturedProjects';
+import { setupDepth } from './depth';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // Three.js is heavy: it loads after the content, and never for reduced motion.
 const LaptopStage = lazy(() => import('./components/LaptopStage'));
+const Backdrop3D = lazy(() => import('./components/Backdrop3D'));
 const allowsMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const navItems = [
@@ -223,6 +225,8 @@ function App() {
     });
   });
 
+  useGSAP(setupDepth);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -245,6 +249,11 @@ function App() {
       <BlueprintOverlay active={blueprint} sectionId={activeSection} />
       <div className="paper-grid" aria-hidden="true" />
       <ScrollDog />
+      {allowsMotion && (
+        <Suspense fallback={null}>
+          <Backdrop3D />
+        </Suspense>
+      )}
 
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Inicio — Leonardo González">

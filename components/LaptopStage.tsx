@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { latestProjects } from '../data';
@@ -73,6 +74,44 @@ function layerTexture(index: number) {
   return texture;
 }
 
+function canvasTexture(width: number, height: number, draw: (g: CanvasRenderingContext2D) => void) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  draw(canvas.getContext('2d')!);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** An editor window for the laptop screen. */
+const editorTexture = () =>
+  canvasTexture(790, 510, (g) => {
+    g.fillStyle = '#0d1117';
+    g.fillRect(0, 0, 790, 510);
+    [ORANGE, PAPER, COBALT].forEach((color, i) => {
+      g.fillStyle = color;
+      g.beginPath();
+      g.arc(28 + i * 26, 26, 8, 0, Math.PI * 2);
+      g.fill();
+    });
+    const lines = ['const sistema = {', '  interfaz: "React",', '  logica: "TypeScript · Rust",', '  datos: "SQLite · Supabase",', '  infraestructura: "Docker",', '};', '', 'construir(sistema);'];
+    g.font = '500 28px "IBM Plex Mono", monospace';
+    lines.forEach((line, i) => {
+      g.fillStyle = i === 0 || i === 7 ? '#ff8a5c' : '#c9d1d9';
+      g.fillText(line, 40, 100 + i * 48);
+    });
+  });
+
+const shadowTexture = () =>
+  canvasTexture(256, 256, (g) => {
+    const gradient = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+    gradient.addColorStop(0, 'rgba(16,16,15,0.38)');
+    gradient.addColorStop(1, 'rgba(16,16,15,0)');
+    g.fillStyle = gradient;
+    g.fillRect(0, 0, 256, 256);
+  });
+
 function buildScene(onTextureLoad: () => void) {
   const scene = new THREE.Scene();
   const rig = new THREE.Group();
@@ -82,10 +121,10 @@ function buildScene(onTextureLoad: () => void) {
   sun.position.set(3, 6, 5);
   scene.add(sun);
 
-  const body = new THREE.MeshStandardMaterial({ color: '#2b2a28', metalness: 0.5, roughness: 0.45 });
-  const keyMaterial = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.8 });
+  const body = new THREE.MeshStandardMaterial({ color: '#8d8a83', metalness: 0.65, roughness: 0.34 });
+  const keyMaterial = new THREE.MeshStandardMaterial({ color: '#1c1b19', roughness: 0.7 });
 
-  const base = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.16, 2.8), body);
+  const base = new THREE.Mesh(new RoundedBoxGeometry(4.2, 0.16, 2.8, 4, 0.07), body);
   rig.add(base);
   const keyGeometry = new THREE.BoxGeometry(0.24, 0.05, 0.22);
   for (let row = 0; row < 5; row++) {
@@ -103,14 +142,26 @@ function buildScene(onTextureLoad: () => void) {
   const hinge = new THREE.Group();
   hinge.position.set(0, 0.09, -1.4);
   rig.add(hinge);
-  const lid = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.1, 2.8), body);
+  const lid = new THREE.Mesh(new RoundedBoxGeometry(4.2, 0.1, 2.8, 4, 0.045), body);
   lid.position.set(0, 0.05, 1.4);
   hinge.add(lid);
-  const screenMaterial = new THREE.MeshBasicMaterial({ color: COBALT });
+  const bezel = new THREE.Mesh(new THREE.PlaneGeometry(4.08, 2.68), keyMaterial);
+  bezel.rotation.x = Math.PI / 2;
+  bezel.position.y = -0.052;
+  lid.add(bezel);
+  const screenMaterial = new THREE.MeshBasicMaterial({ map: editorTexture() });
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.95, 2.55), screenMaterial);
   screen.rotation.x = Math.PI / 2;
   screen.position.y = -0.056;
   lid.add(screen);
+
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.5, 5.5),
+    new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }),
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -0.12;
+  rig.add(shadow);
 
   const slabs = layers.map((_, index) => {
     const face = new THREE.MeshBasicMaterial({ map: layerTexture(index), transparent: true });
@@ -122,10 +173,14 @@ function buildScene(onTextureLoad: () => void) {
   });
 
   const loader = new THREE.TextureLoader();
-  const screens = latestProjects.map((project) => {
+  const screens = latestProjects.map((project, index) => {
     const material = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
     mesh.visible = false;
+    const frameMaterial = new THREE.MeshBasicMaterial({ color: index % 2 ? ORANGE : COBALT, transparent: true });
+    const frame = new THREE.Mesh(new THREE.PlaneGeometry(1.025, 1.035), frameMaterial);
+    frame.position.set(0.018, -0.026, -0.04);
+    mesh.add(frame);
     scene.add(mesh);
     const size = { width: 4, height: 2.5 };
     material.map = loader.load(project.image!, (texture) => {
@@ -135,10 +190,10 @@ function buildScene(onTextureLoad: () => void) {
       onTextureLoad();
     });
     material.map.colorSpace = THREE.SRGBColorSpace;
-    return { mesh, material, size };
+    return { mesh, material, frameMaterial, size };
   });
 
-  const pose = (p: number) => {
+  const pose = (p: number, view: { x: number; y: number; shift: number }) => {
     const open = span(p, 0, OPEN_END);
     hinge.rotation.x = -open * 1.85;
 
@@ -156,18 +211,20 @@ function buildScene(onTextureLoad: () => void) {
     // The lid backs away so the stack reads clearly.
     hinge.position.z = -1.4 - spread * 0.9;
 
-    rig.rotation.y = -0.55 + span(p, 0, 1) * 1.1;
+    rig.rotation.y = -0.55 + span(p, 0, 1) * 1.1 + view.x * 0.35 + (1 - open) * -1.4;
+    rig.rotation.x = view.y * 0.14;
+    rig.position.x = view.shift;
     rig.position.y = -0.4 - spread * 1.1;
 
-    screens.forEach(({ mesh, material, size }, index) => {
+    screens.forEach(({ mesh, material, frameMaterial, size }, index) => {
       const start = PROJECTS_START + index * PROJECT_LENGTH;
       const arrive = span(p, start, start + PROJECT_LENGTH * 0.55);
       const isLast = index === screens.length - 1;
       const leave = isLast ? 0 : span(p, start + PROJECT_LENGTH * 0.85, start + PROJECT_LENGTH * 1.15);
       mesh.visible = arrive > 0.01 && leave < 0.99;
-      material.opacity = arrive * (1 - leave);
-      mesh.position.set(leave * -3.5, THREE.MathUtils.lerp(0.2, 0.55, arrive) + leave, THREE.MathUtils.lerp(-0.8, 2.2, arrive));
-      mesh.rotation.y = (1 - arrive) * 0.9 - leave * 0.8;
+      material.opacity = frameMaterial.opacity = arrive * (1 - leave);
+      mesh.position.set(view.shift + leave * -4.5, THREE.MathUtils.lerp(0.2, 0.55, arrive) + leave, THREE.MathUtils.lerp(-0.8, 2.2, arrive));
+      mesh.rotation.set(-view.y * 0.2, (1 - arrive) * 2.4 - leave * 1.2 + view.x * 0.3, 0);
       mesh.scale.set(size.width * arrive * 0.9 + 0.01, size.height * arrive * 0.9 + 0.01, 1);
     });
   };
@@ -209,10 +266,11 @@ export default function LaptopStage() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    let progress = 0;
+    const view = { progress: 0, x: 0, y: 0, shift: 0 };
     // Renders on demand only: no animation loop burning battery while idle.
     const render = () => {
-      pose(progress);
+      pose(view.progress, view);
+      setCaption(captionAt(view.progress));
       renderer.render(scene, camera);
     };
     const { scene, pose, dispose } = buildScene(() => render());
@@ -224,7 +282,9 @@ export default function LaptopStage() {
       // Pull back on narrow screens so the laptop still fits.
       const distance = Math.max(10, 10 / Math.max(camera.aspect, 0.45) * 0.95);
       camera.position.set(0, distance * 0.36, distance);
-      camera.lookAt(0, 0.35, 0);
+      // Wide: object sits right of the caption. Narrow: object sits above it.
+      view.shift = camera.aspect > 1 ? 0.9 : 0;
+      camera.lookAt(0, camera.aspect > 1 ? 0.35 : -0.9, 0);
       camera.updateProjectionMatrix();
       render();
     };
@@ -233,21 +293,30 @@ export default function LaptopStage() {
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
 
-    const trigger = ScrollTrigger.create({
-      trigger: stage,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => {
-        progress = self.progress;
-        setCaption(captionAt(progress));
-        render();
-      },
+    // `scrub` eases the scene toward the scroll position instead of snapping.
+    const tween = gsap.to(view, {
+      progress: 1,
+      ease: 'none',
+      onUpdate: render,
+      scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
     });
+    const onPointer = (event: PointerEvent) => {
+      gsap.to(view, {
+        x: event.clientX / window.innerWidth - 0.5,
+        y: event.clientY / window.innerHeight - 0.5,
+        duration: 0.6,
+        overwrite: 'auto',
+        onUpdate: render,
+      });
+    };
+    stage.addEventListener('pointermove', onPointer);
     // This chunk loads late and adds height, so every trigger below moved.
     gsap.delayedCall(0, () => ScrollTrigger.refresh());
 
     return () => {
-      trigger.kill();
+      tween.scrollTrigger?.kill();
+      gsap.killTweensOf(view);
+      stage.removeEventListener('pointermove', onPointer);
       observer.disconnect();
       dispose();
       renderer.dispose();
