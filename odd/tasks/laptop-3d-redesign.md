@@ -10,9 +10,10 @@ Branch: feat/laptop-3d · Delivery: ask-on-risk · Tests: no runner (tsc, vite b
 ## Tasks
 - T1 · projects + page parallax · S1 · inline · done (e2755c6; build, tsc, screenshots)
 - T2 · 3D laptop hero stage · S2-S4 · inline · done (4be9d08)
-- T3 · 3D effects and new layout in the remaining sections, after the user reviews T2 · S1 · inline · pending
+- T3 · 3D effects in the remaining sections + better laptop · S1 · inline · done (0a66593)
 
 ## Log
 - L1 (2026-12-05): "quieromejorar mi paina con lo s proyectis nuevos que acabo de poner en mi linkedin Agregué: Finanzas, Nubi y Agent Skills [...]" then "pero efectos en toda la pagina web eh la que tengo", S1, "proponme 3 ideas nuevas", "la 2".
 - History: an earlier Three.js version was removed (2b8a6cf "chore: drop Three.js").
 - 2026-12-05: T2 verified with tsc, vite build, headless Chrome at 1280 and 390 px. Fixed oversized first frame and narrow alternate panel. Not checked: real device, reduced motion. Next: user review, then T3.
+- 2026-12-05: user: "haz el rediseño 3D en las demás secciones. y mejora el rediseño 3d". Done: Backdrop3D, depth.ts, laptop refinements. Verified tsc, build, headless screenshots 1280/390, no horizontal overflow. Not checked: real device, smoothness, pointer effects, reduced motion. Nothing pushed.
