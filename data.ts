@@ -215,7 +215,7 @@ export const latestProjects: Project[] = [
   {
     id: 11,
     title: 'Finanzas',
-    description: 'Aplicación de escritorio de finanzas personales, 100% local: presupuesto por sobres, pagos programados y un servidor MCP para asistentes de IA.',
+    description: 'La hice para manejar mi dinero de una forma fácil, sin Excel: todo más visual, con avisos y con mejores maneras de registrar cada movimiento. App de escritorio, 100% local.',
     url: 'https://leoglez10.github.io/finanzas/',
     repo: 'https://github.com/Leoglez10/finanzas',
     tags: ['Tauri', 'Rust', 'Svelte', 'MCP'],
