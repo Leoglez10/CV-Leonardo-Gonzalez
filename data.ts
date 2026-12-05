@@ -224,7 +224,7 @@ export const latestProjects: Project[] = [
   {
     id: 12,
     title: 'Nubi',
-    description: 'Aplicación de escritorio para aprender AWS en español con clases guiadas y laboratorios locales, sin cuenta ni factura en la nube.',
+    description: 'La hice para aprender AWS jugando y practicando en tiempo real, sin cobros reales. Clases guiadas en español y laboratorios que corren en tu propia computadora.',
     url: 'https://leoglez10.github.io/nubi/',
     repo: 'https://github.com/Leoglez10/nubi',
     tags: ['Tauri', 'React', 'Rust', 'AWS'],
