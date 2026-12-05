@@ -23,3 +23,4 @@ Branch: feat/laptop-3d · Delivery: ask-on-risk · Tests: no runner (tsc, vite b
 - 2026-12-05: user: "ahra los proyectos se repiten cmo rn 3 partes". Projects now only in the stage (panels are the no-3D fallback); jobs only in #experience (8f3ddd9). Open question: #work domain list still summarizes the jobs. No-3D fallback not visually checked this round.
 - 2026-12-05: user on Finanzas: "es una manera facil y buena de manejar tus finanzas, no excel, mas visual, con avisos, con maneras mejores de regosrtar todo". Copy updated (3ee52c4).
 - 2026-12-05: user on Nubi: "para aprender aws aprendiendo y jugando en tiempo real sin cobros reales". Copy updated (e7b010f).
+- 2026-12-05: user: "y ya has push cuando termines", "actulizami cv". CV replaced (76be454); no-motion panels visually checked; pushed feature branch only. Pending: merge to main, Agent Skills motivation, site data vs new CV differences.
