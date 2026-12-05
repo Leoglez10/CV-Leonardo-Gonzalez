@@ -22,3 +22,4 @@ Branch: feat/laptop-3d · Delivery: ask-on-risk · Tests: no runner (tsc, vite b
 - 2026-12-05: user: "toda esa seccion se me hace super general, como que no es personal, es como muy ambigua". Stage layers now narrate real jobs from data.ts (ce725ed). Pending: personal story/motivation from the user.
 - 2026-12-05: user: "ahra los proyectos se repiten cmo rn 3 partes". Projects now only in the stage (panels are the no-3D fallback); jobs only in #experience (8f3ddd9). Open question: #work domain list still summarizes the jobs. No-3D fallback not visually checked this round.
 - 2026-12-05: user on Finanzas: "es una manera facil y buena de manejar tus finanzas, no excel, mas visual, con avisos, con maneras mejores de regosrtar todo". Copy updated (3ee52c4).
+- 2026-12-05: user on Nubi: "para aprender aws aprendiendo y jugando en tiempo real sin cobros reales". Copy updated (e7b010f).
