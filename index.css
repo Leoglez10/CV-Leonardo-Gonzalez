@@ -392,6 +392,8 @@ section[data-reveal="ready"][data-revealed="true"] > * {
 .section-index { display: grid; grid-template-columns: 48px 160px 1fr; align-items: center; gap: 16px; margin-bottom: clamp(70px, 9vw, 130px); font: 600 10px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 .section-index span { color: var(--orange); }
 .section-index p { margin: 0; }
+.section-index { position: relative; }
+.section-ghost { position: absolute; right: 0; top: 0; color: transparent; -webkit-text-stroke: 1px var(--line); font: 700 clamp(9rem, 22vw, 21rem)/0.8 "IBM Plex Mono", monospace; pointer-events: none; }
 .section-index i { height: 1px; background: var(--line); }
 .section-content,
 .section-heading { margin-left: clamp(0px, 11vw, 170px); }
@@ -496,6 +498,13 @@ html[data-blueprint="on"] .plot-bracket { stroke: var(--cobalt); }
 .github-cta > span { display: inline-flex; align-items: center; gap: 9px; padding: 13px 16px; border: 1px solid rgba(244, 240, 231, 0.4); font: 650 10px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 .github-cta svg { width: 15px; transition: transform 240ms ease; }
 .github-card:hover .github-cta svg { transform: translate(3px, -3px); }
+.featured-list { display: grid; gap: clamp(100px, 14vw, 200px); margin-bottom: clamp(100px, 12vw, 180px); }
+.featured { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.featured:nth-child(even) .featured-shot { order: 1; }
+.featured-ghost { position: absolute; left: 0; top: -0.7em; color: transparent; -webkit-text-stroke: 1px var(--line); font-size: clamp(4rem, 13vw, 12rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; pointer-events: none; }
+.featured-shot { position: relative; display: block; border: 1px solid var(--ink); background: var(--paper-deep); box-shadow: 16px 16px 0 var(--cobalt); }
+.featured-shot img { width: 100%; height: auto; }
+.featured-copy { position: relative; padding: 0; }
 .project-card { background: color-mix(in srgb, var(--paper) 90%, white); border: 1px solid var(--ink); overflow: hidden; }
 .project-card:nth-child(3) { grid-column: 2; }
 .project-card:nth-child(4) { grid-row: 2 / span 2; }
@@ -777,6 +786,9 @@ html[data-blueprint="on"] .section-shell { outline: 1px dashed rgba(23,70,224,.3
   .work-stage { grid-template-columns: 1fr; }
   .work-rail { display: none; }
   .project-grid { grid-template-columns: 1fr; }
+  .featured { grid-template-columns: minmax(0, 1fr); }
+  .featured:nth-child(even) .featured-shot { order: 0; }
+  .featured-shot { box-shadow: 8px 8px 0 var(--cobalt); }
   .work-domain { grid-template-columns: 54px 1fr; gap: 18px; }
   .work-domain h3, .work-domain > p, .work-domain .tag-list { grid-column: 2; }
   .work-domain h3 { grid-row: 1; }

@@ -19,6 +19,7 @@ import TimelinePlot from './components/TimelinePlot';
 import StackTerminal from './components/StackTerminal';
 import EducationAxis from './components/EducationAxis';
 import PatchBay from './components/PatchBay';
+import FeaturedProjects from './components/FeaturedProjects';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -181,6 +182,43 @@ function App() {
     );
   });
 
+  // Page-wide depth. `data-parallax` is the travel in px; negative moves against
+  // the others. Never put it on a direct child of a section: the reveal
+  // transition owns that element's transform.
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+
+    media.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((layer) => {
+        const travel = Number(layer.dataset.parallax);
+        gsap.fromTo(
+          layer,
+          { y: travel },
+          {
+            y: -travel,
+            ease: 'none',
+            scrollTrigger: { trigger: layer.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+          },
+        );
+      });
+
+      // The hero is already on screen at load, so its layers start at rest.
+      const heroLayers: [string, number][] = [
+        ['.hero h1 span:first-child', -90],
+        ['.hero h1 span:last-child', -50],
+        ['.hero-thesis', -30],
+        ['.portrait-frame', -140],
+      ];
+      heroLayers.forEach(([selector, y]) => {
+        gsap.to(selector, {
+          y,
+          ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 },
+        });
+      });
+    });
+  });
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -296,7 +334,7 @@ function App() {
           <div className="section-content profile-layout">
             <div>
               <p className="kicker">El sistema detrás del código</p>
-              <h2 id="profile-title">Pienso en arquitectura.<br />Construyo para personas.</h2>
+              <h2 id="profile-title" data-parallax="28">Pienso en arquitectura.<br />Construyo para personas.</h2>
             </div>
             <div className="profile-copy">
               <p>{personalInfo.about}</p>
@@ -314,7 +352,7 @@ function App() {
           <SectionIndex number="02" label="Experiencia" />
           <div className="section-heading">
             <p className="kicker">Registro de campo</p>
-            <h2 id="experience-title">Experiencia que conecta producto y operación.</h2>
+            <h2 id="experience-title" data-parallax="28">Experiencia que conecta producto y operación.</h2>
           </div>
           <div className="timeline-stage">
             <TimelinePlot />
@@ -342,10 +380,12 @@ function App() {
           <div className="section-heading work-heading">
             <div>
               <p className="kicker">A grandes rasgos</p>
-              <h2 id="work-title">Construyo cosas que alguien usa.</h2>
+              <h2 id="work-title" data-parallax="28">Construyo cosas que alguien usa.</h2>
             </div>
             <p>No colecciono demos. Cada cosa que construyo salió de una necesidad concreta: una preparatoria que llevaba su inventario en papel, un proceso de selección que tardaba días, un gobierno que necesitaba escuchar a sus ciudadanos.</p>
           </div>
+
+          <FeaturedProjects />
 
           <div className="work-stage">
             <aside className="work-rail" aria-hidden="true">
@@ -387,7 +427,7 @@ function App() {
           <SectionIndex number="04" label="Capacidades" />
           <div className="section-heading">
             <p className="kicker">Consulta el stack</p>
-            <h2 id="capabilities-title">Pregúntale<br />a la terminal.</h2>
+            <h2 id="capabilities-title" data-parallax="28">Pregúntale<br />a la terminal.</h2>
           </div>
           <StackTerminal />
         </section>
@@ -396,7 +436,7 @@ function App() {
           <SectionIndex number="05" label="Formación" />
           <div className="section-heading">
             <p className="kicker">Trayectoria trazada</p>
-            <h2 id="credentials-title">La formación no terminó: sigue corriendo.</h2>
+            <h2 id="credentials-title" data-parallax="28">La formación no terminó: sigue corriendo.</h2>
           </div>
           <EducationAxis />
         </section>
@@ -405,7 +445,7 @@ function App() {
           <SectionIndex number="06" label="Contacto" />
           <div className="section-heading contact-heading">
             <p className="kicker">Punto de enlace</p>
-            <h2 id="contact-title">¿Construimos algo que funcione de verdad?</h2>
+            <h2 id="contact-title" data-parallax="28">¿Construimos algo que funcione de verdad?</h2>
             <p>Estoy abierto a colaborar en productos web, herramientas internas y sistemas donde la claridad técnica importe.</p>
           </div>
           <PatchBay />
@@ -429,7 +469,7 @@ function App() {
 }
 
 function SectionIndex({ number, label }: { number: string; label: string }) {
-  return <div className="section-index" aria-hidden="true"><span>{number}</span><p>{label}</p><i /></div>;
+  return <div className="section-index" aria-hidden="true"><span>{number}</span><p>{label}</p><i /><b className="section-ghost" data-parallax="160">{number}</b></div>;
 }
 
 export default App;

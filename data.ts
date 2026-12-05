@@ -210,6 +210,37 @@ export const projects: Project[] = [
   },
 ];
 
+/** Shown as layered panels at the top of the work section. */
+export const latestProjects: Project[] = [
+  {
+    id: 11,
+    title: 'Finanzas',
+    description: 'Aplicación de escritorio de finanzas personales, 100% local: presupuesto por sobres, pagos programados y un servidor MCP para asistentes de IA.',
+    url: 'https://leoglez10.github.io/finanzas/',
+    repo: 'https://github.com/Leoglez10/finanzas',
+    tags: ['Tauri', 'Rust', 'Svelte', 'MCP'],
+    image: '/images/projects/finanzas.webp',
+  },
+  {
+    id: 12,
+    title: 'Nubi',
+    description: 'Aplicación de escritorio para aprender AWS en español con clases guiadas y laboratorios locales, sin cuenta ni factura en la nube.',
+    url: 'https://leoglez10.github.io/nubi/',
+    repo: 'https://github.com/Leoglez10/nubi',
+    tags: ['Tauri', 'React', 'Rust', 'AWS'],
+    image: '/images/projects/nubi.webp',
+  },
+  {
+    id: 13,
+    title: 'Agent Skills',
+    description: 'Colección de skills en formato SKILL.md para agentes de código como Claude Code, OpenCode y Codex. Sin build ni dependencias.',
+    url: 'https://leoglez10.github.io/agent-skills/',
+    repo: 'https://github.com/Leoglez10/agent-skills',
+    tags: ['Agentes de IA', 'SKILL.md', 'Open source'],
+    image: '/images/projects/agent-skills.png',
+  },
+];
+
 /**
  * Broad strokes of the kind of work, replacing the per-project listing.
  * Every line is backed by an entry in `experiences` or `projects`.
