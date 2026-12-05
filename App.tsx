@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -22,6 +22,10 @@ import PatchBay from './components/PatchBay';
 import FeaturedProjects from './components/FeaturedProjects';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+// Three.js is heavy: it loads after the content, and never for reduced motion.
+const LaptopStage = lazy(() => import('./components/LaptopStage'));
+const allowsMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const navItems = [
   ['Perfil', 'profile'],
@@ -328,6 +332,12 @@ function App() {
             <i />
           </div>
         </section>
+
+        {allowsMotion && (
+          <Suspense fallback={null}>
+            <LaptopStage />
+          </Suspense>
+        )}
 
         <section className="content-section section-shell split-section" id="profile" aria-labelledby="profile-title">
           <SectionIndex number="01" label="Perfil" />

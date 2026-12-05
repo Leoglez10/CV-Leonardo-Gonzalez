@@ -375,6 +375,15 @@ html[data-blueprint="on"] .scroll-dog { color: var(--cobalt); }
 .hero-system-note p { margin: 8px 0; }
 .hero-system-note i { display: block; width: 100%; height: 1px; background: var(--ink); }
 
+.laptop-stage { height: 800vh; border-top: 1px solid var(--ink); }
+.laptop-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.laptop-pin canvas { display: block; width: 100%; height: 100%; }
+.laptop-caption { position: absolute; left: max(16px, calc((100vw - var(--page)) / 2)); bottom: clamp(20px, 7vh, 80px); width: min(360px, calc(100vw - 32px)); padding: 20px 22px; background: var(--paper); border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--cobalt); animation: caption-in 350ms ease both; }
+.laptop-caption span { color: var(--orange); font: 600 10px/1 "IBM Plex Mono", monospace; }
+.laptop-caption h2 { margin: 10px 0 8px; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1; letter-spacing: -0.05em; }
+.laptop-caption p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
+.laptop-caption a { display: inline-block; margin-top: 14px; font: 650 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
+@keyframes caption-in { from { opacity: 0; transform: translateY(14px); } }
 .content-section { position: relative; min-height: 100vh; padding-block: clamp(120px, 15vw, 220px); border-top: 1px solid var(--line); }
 section[data-reveal="ready"] > * {
   opacity: 0;
@@ -500,6 +509,7 @@ html[data-blueprint="on"] .plot-bracket { stroke: var(--cobalt); }
 .github-card:hover .github-cta svg { transform: translate(3px, -3px); }
 .featured-list { display: grid; gap: clamp(100px, 14vw, 200px); margin-bottom: clamp(100px, 12vw, 180px); }
 .featured { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.featured:nth-child(even) { grid-template-columns: minmax(260px, 0.65fr) minmax(0, 1.35fr); }
 .featured:nth-child(even) .featured-shot { order: 1; }
 .featured-ghost { position: absolute; left: 0; top: -0.7em; color: transparent; -webkit-text-stroke: 1px var(--line); font-size: clamp(4rem, 13vw, 12rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; pointer-events: none; }
 .featured-shot { position: relative; display: block; border: 1px solid var(--ink); background: var(--paper-deep); box-shadow: 16px 16px 0 var(--cobalt); }
@@ -786,7 +796,7 @@ html[data-blueprint="on"] .section-shell { outline: 1px dashed rgba(23,70,224,.3
   .work-stage { grid-template-columns: 1fr; }
   .work-rail { display: none; }
   .project-grid { grid-template-columns: 1fr; }
-  .featured { grid-template-columns: minmax(0, 1fr); }
+  .featured, .featured:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
   .featured:nth-child(even) .featured-shot { order: 0; }
   .featured-shot { box-shadow: 8px 8px 0 var(--cobalt); }
   .work-domain { grid-template-columns: 54px 1fr; gap: 18px; }
