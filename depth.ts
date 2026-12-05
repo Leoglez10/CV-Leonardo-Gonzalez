@@ -1,34 +1,69 @@
 import gsap from 'gsap';
 
 /**
- * CSS 3D for the DOM sections: blocks swing into place as they scroll in, and a
- * few surfaces lean toward the pointer. Never list a direct child of a section
- * (the reveal transition owns its transform) or anything inside the patch bay or
- * education axis, which measure their own positions.
+ * Scroll animations, a different one per section, plus pointer tilt. Never list
+ * a direct child of a section (the reveal transition owns its transform) or
+ * anything inside the patch bay or education axis, which measure positions.
+ * Headings already move on `y` (data-parallax), so use `yPercent` here.
  */
-const SWINGS: [string, gsap.TweenVars][] = [
-  ['.section-heading h2, .section-content h2', { rotationX: 70, z: -160, transformOrigin: '50% 100%' }],
-  ['.fact-grid > div', { rotationY: -75, z: -120, transformOrigin: '0% 50%' }],
-  ['.profile-copy > p', { rotationY: -28, z: -120 }],
-  ['.timeline article', { rotationY: -38, z: -260, transformOrigin: '0% 50%' }],
-  ['.work-domain', { rotationX: -55, z: -200, transformOrigin: '50% 0%' }],
-  ['.featured-shot', { rotationY: 34, rotationX: 12, z: -220 }],
-  ['.github-mark, .github-copy, .github-cta', { rotationX: -70, z: -120 }],
-  ['.stack-commands, .stack-output', { rotationX: 40, z: -180 }],
+type Vars = gsap.TweenVars | ((index: number) => gsap.TweenVars);
+
+const ENTRANCES: [string, Vars][] = [
+  // Profile: card flips.
+  ['#profile h2', { xPercent: -60, opacity: 0 }],
+  ['.profile-copy > p', { xPercent: 45, opacity: 0, filter: 'blur(12px)' }],
+  ['.fact-grid > div', (i) => ({ rotationY: 180, scale: 0.6, opacity: 0, transformOrigin: i % 2 ? '100% 50%' : '0% 50%' })],
+  // Experience: entries fly in from deep space, alternating sides.
+  ['#experience h2', { skewX: -28, xPercent: 35, opacity: 0 }],
+  ['.timeline article', (i) => ({ z: -900, xPercent: i % 2 ? -35 : 35, opacity: 0 })],
+  // Work: zoom, swinging doors, folding flaps.
+  ['#work h2', { scale: 2.2, opacity: 0, filter: 'blur(14px)', transformOrigin: '0% 50%' }],
+  ['.featured-shot', (i) => ({ rotationY: i % 2 ? -68 : 68, xPercent: i % 2 ? 40 : -40, z: -300, transformOrigin: i % 2 ? '100% 50%' : '0% 50%' })],
+  ['.work-domain', { rotationX: -92, opacity: 0, transformOrigin: '50% 0%' }],
+  ['.github-mark, .github-copy, .github-cta', (i) => ({ rotation: i % 2 ? 9 : -9, scale: 0.4, opacity: 0 })],
+  // Capabilities: terminal-style wipes.
+  ['#capabilities h2', { clipPath: 'inset(0% 100% 0% 0%)', ease: 'steps(18)' }],
+  ['.stack-commands', { clipPath: 'inset(0% 0% 100% 0%)', ease: 'steps(10)' }],
+  ['.stack-output', { clipPath: 'inset(0% 100% 0% 0%)' }],
+  // Credentials: rises out of a mask.
+  ['#credentials h2', { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 70 }],
+  // Contact: drops in and settles.
+  ['#contact h2', { yPercent: -90, rotationX: 85, opacity: 0, transformOrigin: '50% 0%' }],
+  ['.contact-heading > p:last-child', { scale: 0.7, opacity: 0 }],
+];
+
+/** How each section leaves, so it is gone before the next one takes over. */
+const EXITS: [string, gsap.TweenVars][] = [
+  ['#home', { scale: 0.86 }],
+  ['#profile', { xPercent: -14 }],
+  ['#experience', { scale: 0.88 }],
+  ['#work', { xPercent: 14 }],
+  ['#capabilities', { rotationX: 24, transformPerspective: 1200 }],
+  ['#credentials', { skewY: -4 }],
 ];
 
 export function setupDepth() {
   const media = gsap.matchMedia();
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    SWINGS.forEach(([selector, from]) => {
-      gsap.utils.toArray<HTMLElement>(selector).forEach((element) => {
+    ENTRANCES.forEach(([selector, vars]) => {
+      gsap.utils.toArray<HTMLElement>(selector).forEach((element, index) => {
         gsap.from(element, {
-          ...from,
           transformPerspective: 1000,
           ease: 'none',
-          scrollTrigger: { trigger: element, start: 'top bottom', end: 'top 58%', scrub: 0.6 },
+          ...(typeof vars === 'function' ? vars(index) : vars),
+          scrollTrigger: { trigger: element, start: 'top 98%', end: 'top 68%', scrub: 0.25 },
         });
+      });
+    });
+
+    EXITS.forEach(([selector, vars]) => {
+      gsap.to(selector, {
+        ...vars,
+        opacity: 0,
+        transformOrigin: '50% 100%',
+        ease: 'none',
+        scrollTrigger: { trigger: selector, start: 'bottom 55%', end: 'bottom 15%', scrub: true },
       });
     });
   });

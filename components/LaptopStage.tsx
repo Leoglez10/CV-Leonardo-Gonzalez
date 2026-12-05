@@ -298,7 +298,14 @@ export default function LaptopStage() {
       progress: 1,
       ease: 'none',
       onUpdate: render,
-      scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
+      scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.35 },
+    });
+    // Clear the pinned view as the next section arrives.
+    const exit = gsap.to(stage.firstElementChild, {
+      opacity: 0,
+      scale: 0.7,
+      ease: 'none',
+      scrollTrigger: { trigger: stage, start: 'bottom bottom', end: 'bottom 45%', scrub: true },
     });
     const onPointer = (event: PointerEvent) => {
       gsap.to(view, {
@@ -315,6 +322,7 @@ export default function LaptopStage() {
 
     return () => {
       tween.scrollTrigger?.kill();
+      exit.scrollTrigger?.kill();
       gsap.killTweensOf(view);
       stage.removeEventListener('pointermove', onPointer);
       observer.disconnect();
