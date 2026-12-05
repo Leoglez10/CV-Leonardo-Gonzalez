@@ -26,6 +26,9 @@ React, TypeScript, JavaScript, Node.js, Python, Tauri, PostgreSQL, SQLite, Docke
 
 ## Proyectos
 
+- [Finanzas](https://leoglez10.github.io/finanzas/): app de escritorio local de finanzas personales (Tauri, Rust, Svelte) con servidor MCP.
+- [Nubi](https://leoglez10.github.io/nubi/): app de escritorio para aprender AWS en español con laboratorios locales.
+- [Agent Skills](https://leoglez10.github.io/agent-skills/): colección de skills SKILL.md para agentes de código.
 - [Análisis de Talento Inteligente](https://github.com/Leoglez10/HR-intellect): convierte CV
   complejos en tableros accionables para procesos de selección basados en evidencia.
 - P15 · Control y Préstamo de Equipos: aplicación de escritorio multiplataforma (Tauri, React,

@@ -19,6 +19,20 @@ function path(parent: SVGGElement, cls: string, d: string) {
 }
 
 /**
+ * Position inside `root` from layout alone. getBoundingClientRect would include
+ * the 3D entrance transforms and plot the brackets over the text.
+ */
+function layoutBox(element: HTMLElement, root: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  for (let node: HTMLElement | null = element; node && node !== root; node = node.offsetParent as HTMLElement | null) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+  }
+  return { left, top, width: element.offsetWidth, height: element.offsetHeight, bottom: top + element.offsetHeight };
+}
+
+/**
  * Draws the spine that runs down the experience markers and, for each job, a
  * bracket alongside its achievements — the record being plotted as you read it.
  */
@@ -48,11 +62,8 @@ export default function TimelinePlot() {
       }
       svg.dataset.plot = 'on';
 
-      const box = timeline.getBoundingClientRect();
-      svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
       // Coordinates are local to the timeline, so nothing depends on scroll.
-      const localX = (value: number) => value - box.left;
-      const localY = (value: number) => value - box.top;
+      svg.setAttribute('viewBox', `0 0 ${timeline.offsetWidth} ${timeline.offsetHeight}`);
 
       const items = Array.from(timeline.querySelectorAll<HTMLElement>(':scope > li'));
       const markers = items
@@ -63,13 +74,13 @@ export default function TimelinePlot() {
       const group = document.createElementNS(SVG_NS, 'g');
       svg.appendChild(group);
 
-      const first = markers[0].getBoundingClientRect();
-      const last = markers[markers.length - 1].getBoundingClientRect();
-      const spineX = localX(first.left + first.width / 2);
+      const first = layoutBox(markers[0], timeline);
+      const last = layoutBox(markers[markers.length - 1], timeline);
+      const spineX = first.left + first.width / 2;
       const spine = path(
         group,
         'plot-spine',
-        `M ${spineX} ${localY(first.bottom)} L ${spineX} ${localY(last.top)}`,
+        `M ${spineX} ${first.bottom} L ${spineX} ${last.top}`,
       );
 
       const reduced = motion.matches;
@@ -91,14 +102,14 @@ export default function TimelinePlot() {
         const bullets = Array.from(item.querySelectorAll<HTMLElement>('article > ul > li'));
         if (bullets.length < 2) return;
 
-        const rects = bullets.map((bullet) => bullet.getBoundingClientRect());
-        const bracketX = localX(Math.min(...rects.map((rect) => rect.left)) - 13);
-        const top = localY(rects[0].top + 9);
-        const bottom = localY(rects[rects.length - 1].top + 9);
+        const rects = bullets.map((bullet) => layoutBox(bullet, timeline));
+        const bracketX = Math.min(...rects.map((rect) => rect.left)) - 13;
+        const top = rects[0].top + 9;
+        const bottom = rects[rects.length - 1].top + 9;
 
         let d = `M ${bracketX} ${top} L ${bracketX} ${bottom}`;
         rects.forEach((rect) => {
-          const y = localY(rect.top + 9);
+          const y = rect.top + 9;
           d += ` M ${bracketX} ${y} L ${bracketX + 7} ${y}`;
         });
         const bracket = path(group, 'plot-bracket', d);
