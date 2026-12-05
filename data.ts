@@ -233,7 +233,7 @@ export const latestProjects: Project[] = [
   {
     id: 13,
     title: 'Agent Skills',
-    description: 'Colección de skills en formato SKILL.md para agentes de código como Claude Code, OpenCode y Codex. Sin build ni dependencias.',
+    description: 'La creé para trabajar más fácil con IA: skills en formato SKILL.md para agentes de código como Claude Code, OpenCode y Codex.',
     url: 'https://leoglez10.github.io/agent-skills/',
     repo: 'https://github.com/Leoglez10/agent-skills',
     tags: ['Agentes de IA', 'SKILL.md', 'Open source'],
