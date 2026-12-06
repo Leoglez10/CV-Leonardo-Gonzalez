@@ -20,9 +20,11 @@ import StackTerminal from './components/StackTerminal';
 import EducationAxis from './components/EducationAxis';
 import PatchBay from './components/PatchBay';
 import FeaturedProjects from './components/FeaturedProjects';
-import { setupDepth } from './depth';
+import { isTouch, setupDepth } from './depth';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+// The mobile URL bar resizes the viewport mid-scroll; do not remeasure for it.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // Three.js is heavy: it loads after the content, and never for reduced motion.
 const LaptopStage = lazy(() => import('./components/LaptopStage'));
@@ -251,7 +253,8 @@ function App() {
       <BlueprintOverlay active={blueprint} sectionId={activeSection} />
       <div className="paper-grid" aria-hidden="true" />
       <ScrollDog />
-      {allowsMotion && (
+      {/* A second full-screen WebGL canvas is too much for a phone. */}
+      {allowsMotion && !isTouch && (
         <Suspense fallback={null}>
           <Backdrop3D />
         </Suspense>

@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { latestProjects } from '../data';
+import { isTouch } from '../depth';
 
 const INK = '#10100f';
 const PAPER = '#f4f0e7';
@@ -111,7 +112,7 @@ const shadowTexture = () =>
     g.fillRect(0, 0, 256, 256);
   });
 
-function buildScene(onTextureLoad: () => void) {
+function buildScene(onTextureLoad: (texture: THREE.Texture) => void) {
   const scene = new THREE.Scene();
   const rig = new THREE.Group();
   scene.add(rig);
@@ -126,13 +127,13 @@ function buildScene(onTextureLoad: () => void) {
   const base = new THREE.Mesh(new RoundedBoxGeometry(4.2, 0.16, 2.8, 4, 0.07), body);
   rig.add(base);
   const keyGeometry = new THREE.BoxGeometry(0.24, 0.05, 0.22);
-  for (let row = 0; row < 5; row++) {
-    for (let col = 0; col < 12; col++) {
-      const key = new THREE.Mesh(keyGeometry, keyMaterial);
-      key.position.set(-1.65 + col * 0.3, 0.1, -0.95 + row * 0.28);
-      base.add(key);
-    }
+  // One draw call for all 60 keys.
+  const keys = new THREE.InstancedMesh(keyGeometry, keyMaterial, 60);
+  const place = new THREE.Matrix4();
+  for (let i = 0; i < 60; i++) {
+    keys.setMatrixAt(i, place.makeTranslation(-1.65 + (i % 12) * 0.3, 0.1, -0.95 + Math.floor(i / 12) * 0.28));
   }
+  base.add(keys);
   const pad = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.02, 0.7), keyMaterial);
   pad.position.set(0, 0.09, 0.9);
   base.add(pad);
@@ -186,7 +187,7 @@ function buildScene(onTextureLoad: () => void) {
       const image = texture.image as HTMLImageElement;
       size.height = Math.min(3.1, (4 * image.height) / image.width);
       size.width = (size.height * image.width) / image.height;
-      onTextureLoad();
+      onTextureLoad(texture);
     });
     material.map.colorSpace = THREE.SRGBColorSpace;
     return { mesh, material, frameMaterial, size };
@@ -255,12 +256,12 @@ export default function LaptopStage() {
     const canvas = canvasRef.current!;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: !isTouch, alpha: true });
     } catch {
       setFailed(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isTouch ? 1.25 : 2));
 
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     const view = { progress: 0, x: 0, y: 0, shift: 0 };
@@ -270,7 +271,11 @@ export default function LaptopStage() {
       setCaption(captionAt(view.progress));
       renderer.render(scene, camera);
     };
-    const { scene, pose, dispose } = buildScene(() => render());
+    const { scene, pose, dispose } = buildScene((texture) => {
+      // Upload now, not on the first scroll frame that shows it.
+      renderer.initTexture(texture);
+      render();
+    });
 
     const resize = () => {
       const { clientWidth, clientHeight } = canvas;
@@ -305,6 +310,8 @@ export default function LaptopStage() {
       scrollTrigger: { trigger: stage, start: 'bottom bottom', end: 'bottom 45%', scrub: true },
     });
     const onPointer = (event: PointerEvent) => {
+      // A finger scrolling is not a pointer to follow.
+      if (event.pointerType === 'touch') return;
       gsap.to(view, {
         x: event.clientX / window.innerWidth - 0.5,
         y: event.clientY / window.innerHeight - 0.5,

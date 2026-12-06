@@ -154,6 +154,11 @@ html[data-blueprint="on"] .scroll-dog { color: var(--cobalt); }
   backdrop-filter: blur(16px);
 }
 
+/* Blurring what scrolls under the header costs a repaint per frame on phones. */
+@media (pointer: coarse) {
+  .site-header { background: var(--paper); backdrop-filter: none; }
+}
+
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .brand-mark {
   display: grid;
