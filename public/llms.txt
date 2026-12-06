@@ -15,12 +15,13 @@ React, TypeScript, JavaScript, Node.js, Python, Tauri, PostgreSQL, SQLite, Docke
 
 ## Experiencia
 
+- **Nexplea S.A. de C.V.** — Desarrollador full-stack independiente (feb 2026 — presente). Sistema
+  de reportes socioeconómicos que redujo en más del 80% el tiempo de elaboración por cliente, para
+  10 a 30 clientes por semana: autenticación, autoguardado en la nube, PDF y despliegue con Docker.
 - **Preparatoria 15 · Universidad de Guadalajara** — Servicio social en desarrollo full-stack y
-  soporte técnico (mar — ago 2026). Sistemas de inventario y de préstamo de equipo de cómputo,
-  mantenimiento de hardware y software, automatización de reportes.
-- **Nexplea S.A. de C.V.** — Desarrollador full-stack (feb 2026). Sistema de reportes
-  socioeconómicos para recursos humanos: autenticación, autoguardado en la nube, generación de PDF
-  y despliegue con Docker.
+  soporte técnico (mar — sep 2026). Inventario y préstamo de cómputo (Tauri, React) usado por más
+  de 100 profesores para más de 1,000 equipos; app offline de préstamo audiovisual (Tauri, Rust,
+  SQLite) usada por unos 120 alumnos.
 - **Xignis · Guanajuato Nos Une** — Desarrollador frontend (abr 2026). guanajuatonosune.org para el
   gobierno de Guanajuato, con formularios y base de datos de información ciudadana.
 

@@ -15,27 +15,27 @@ export const personalInfo = {
 
 export const experiences: Experience[] = [
   {
+    id: 2,
+    company: 'Nexplea S.A. de C.V.',
+    role: 'Desarrollador full-stack independiente',
+    location: 'Guadalajara, México',
+    period: 'Feb 2026 — presente',
+    description: [
+      'Sistema de reportes socioeconómicos que redujo en más del 80% el tiempo de elaboración por cliente, para entre 10 y 30 clientes por semana. Antes se hacía a mano en Word y Excel.',
+      'Autenticación de usuarios, autoguardado en la nube y generación de documentos PDF.',
+      'React y Tailwind CSS en el frontend, Firebase para imágenes y PDF, y despliegue con Docker.',
+    ],
+  },
+  {
     id: 1,
     company: 'Preparatoria 15 · Universidad de Guadalajara',
     role: 'Servicio Social · Desarrollo full-stack y soporte técnico',
     location: 'Guadalajara, México',
-    period: 'Mar — Ago 2026',
+    period: 'Mar — Sep 2026',
     description: [
-      'Desarrollo de un sistema de inventario y otro de préstamo de equipos de cómputo.',
-      'Mantenimiento y reparación de hardware y software para la comunidad escolar.',
-      'Automatización de la gestión y generación de reportes.',
-    ],
-  },
-  {
-    id: 2,
-    company: 'Nexplea S.A. de C.V.',
-    role: 'Desarrollador full-stack',
-    location: 'Guadalajara, México',
-    period: 'Feb 2026',
-    description: [
-      'Sistema de generación de reportes socioeconómicos para recursos humanos.',
-      'Autenticación, autoguardado en la nube y generación de documentos PDF.',
-      'Integración de almacenamiento de imágenes y archivos, con despliegue mediante Docker.',
+      'Sistema de inventario y préstamo de cómputo hecho desde cero (Tauri + React), usado por más de 100 profesores para gestionar más de 1,000 equipos, con reportes en PDF.',
+      'Segunda app de escritorio offline (Tauri, Rust y SQLite) para préstamo de equipo fotográfico y audiovisual, usada por unos 120 alumnos.',
+      'Soporte técnico integral: mantenimiento y reparación de equipos e instalación de audio y video.',
     ],
   },
   {
