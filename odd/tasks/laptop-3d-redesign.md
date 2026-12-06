@@ -24,3 +24,5 @@ Branch: feat/laptop-3d · Delivery: ask-on-risk · Tests: no runner (tsc, vite b
 - 2026-12-05: user on Finanzas: "es una manera facil y buena de manejar tus finanzas, no excel, mas visual, con avisos, con maneras mejores de regosrtar todo". Copy updated (3ee52c4).
 - 2026-12-05: user on Nubi: "para aprender aws aprendiendo y jugando en tiempo real sin cobros reales". Copy updated (e7b010f).
 - 2026-12-05: user: "y ya has push cuando termines", "actulizami cv". CV replaced (76be454); no-motion panels visually checked; pushed feature branch only. Pending: merge to main, Agent Skills motivation, site data vs new CV differences.
+
+- 2026-12-05: user: "si, agrégalas. y en cel la parte de 3d se traba mucho". Experience figures synced with the Dec 2026 CV (data.ts, index.html, llms.txt). Touch devices: no backdrop canvas, stage DPR 1.25 without MSAA, instanced keys, eager texture upload, no animated blur or header backdrop-filter, ignoreMobileResize. tsc + build pass; simulated 390px touch screenshots OK, no errors. Smoothness on a real phone unverified. Not committed.
