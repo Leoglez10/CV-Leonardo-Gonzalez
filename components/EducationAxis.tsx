@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { certifications, education, languages } from '../data';
+import { certifications, courses, education, languages } from '../data';
 
 gsap.registerPlugin(useGSAP);
 
@@ -137,6 +137,19 @@ export default function EducationAxis() {
         <div className="axis-ghost" ref={ghostRef}>
           <p>…y miles de cosas aún por aprender</p>
           <i className="axis-node axis-node-ghost" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div className="axis-languages axis-courses">
+        <p className="axis-label">Cursos</p>
+        <div>
+          {courses.map((item) => (
+            <div key={item.title} className="axis-course">
+              <h3>{item.title}</h3>
+              <p className="axis-meta">{item.by}</p>
+              <p className="axis-meta">{item.when}</p>
+            </div>
+          ))}
         </div>
       </div>
 

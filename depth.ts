@@ -6,7 +6,7 @@ import gsap from 'gsap';
  * anything inside the patch bay or education axis, which measure positions.
  * Headings already move on `y` (data-parallax), so use `yPercent` here.
  */
-/** Phones and tablets get a lighter page: their GPUs cannot afford the extras. */
+/** Phones and tablets get the flat design: no WebGL, nothing scrubbed in depth. */
 export const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
 type Vars = gsap.TweenVars | ((index: number) => gsap.TweenVars);
@@ -46,18 +46,16 @@ const EXITS: [string, gsap.TweenVars][] = [
 ];
 
 export function setupDepth() {
+  if (isTouch) return;
   const media = gsap.matchMedia();
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
     ENTRANCES.forEach(([selector, vars]) => {
       gsap.utils.toArray<HTMLElement>(selector).forEach((element, index) => {
-        const from = { ...(typeof vars === 'function' ? vars(index) : vars) };
-        // Animated blur repaints every frame.
-        if (isTouch) delete from.filter;
         gsap.from(element, {
           transformPerspective: 1000,
           ease: 'none',
-          ...from,
+          ...(typeof vars === 'function' ? vars(index) : vars),
           scrollTrigger: { trigger: element, start: 'top 98%', end: 'top 68%', scrub: 0.25 },
         });
       });

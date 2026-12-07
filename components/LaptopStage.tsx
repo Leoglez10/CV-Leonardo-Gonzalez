@@ -3,8 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { latestProjects } from '../data';
-import { isTouch } from '../depth';
+import { latestProjects, stageIntro } from '../data';
 
 const INK = '#10100f';
 const PAPER = '#f4f0e7';
@@ -20,9 +19,8 @@ const layers = [
 ];
 
 // The three projects live here only; FeaturedProjects is the no-3D fallback.
-const captions = [
-  { name: 'Soy Leo', text: 'Estudio Ingeniería en Computación en Guadalajara. Abre mi laptop: adentro está lo que he construido.' },
-  { name: 'Todas las capas', text: 'He trabajado en interfaz, lógica, datos e infraestructura. Abajo, en Experiencia, cuento dónde.' },
+const captions: { name: string; text: string; url?: string; repo?: string }[] = [
+  ...stageIntro,
   ...latestProjects.map((project) => ({ name: project.title, text: project.description, url: project.url, repo: project.repo })),
 ];
 
@@ -256,12 +254,12 @@ export default function LaptopStage() {
     const canvas = canvasRef.current!;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: !isTouch, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     } catch {
       setFailed(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isTouch ? 1.25 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     const view = { progress: 0, x: 0, y: 0, shift: 0 };
@@ -310,8 +308,6 @@ export default function LaptopStage() {
       scrollTrigger: { trigger: stage, start: 'bottom bottom', end: 'bottom 45%', scrub: true },
     });
     const onPointer = (event: PointerEvent) => {
-      // A finger scrolling is not a pointer to follow.
-      if (event.pointerType === 'touch') return;
       gsap.to(view, {
         x: event.clientX / window.innerWidth - 0.5,
         y: event.clientY / window.innerHeight - 0.5,
@@ -346,7 +342,7 @@ export default function LaptopStage() {
           <span>{String(caption + 1).padStart(2, '0')} / {String(captions.length).padStart(2, '0')}</span>
           <h2>{current.name}</h2>
           <p>{current.text}</p>
-          {'url' in current && (
+          {current.url && (
             <>
               <a href={current.url} target="_blank" rel="noreferrer">Ver proyecto ↗</a>
               <a href={current.repo} target="_blank" rel="noreferrer">Código ↗</a>

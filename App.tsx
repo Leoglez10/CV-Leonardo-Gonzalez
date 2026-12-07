@@ -20,18 +20,19 @@ import StackTerminal from './components/StackTerminal';
 import EducationAxis from './components/EducationAxis';
 import PatchBay from './components/PatchBay';
 import FeaturedProjects from './components/FeaturedProjects';
+import PocketStage from './components/PocketStage';
 import { isTouch, setupDepth } from './depth';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 // The mobile URL bar resizes the viewport mid-scroll; do not remeasure for it.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-// Three.js is heavy: it loads after the content, and never for reduced motion.
+// Three.js is heavy: it loads after the content, never on touch or reduced motion.
 const LaptopStage = lazy(() => import('./components/LaptopStage'));
 const Backdrop3D = lazy(() => import('./components/Backdrop3D'));
 const allowsMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// The projects are shown once: in the 3D stage, or as plain panels without it.
-const has3D = allowsMotion && Boolean(document.createElement('canvas').getContext('webgl2'));
+// The projects are shown once: 3D stage, phone stage, or plain panels in #work.
+const has3D = allowsMotion && !isTouch && Boolean(document.createElement('canvas').getContext('webgl2'));
 
 const navItems = [
   ['Perfil', 'profile'],
@@ -253,7 +254,6 @@ function App() {
       <BlueprintOverlay active={blueprint} sectionId={activeSection} />
       <div className="paper-grid" aria-hidden="true" />
       <ScrollDog />
-      {/* A second full-screen WebGL canvas is too much for a phone. */}
       {allowsMotion && !isTouch && (
         <Suspense fallback={null}>
           <Backdrop3D />
@@ -347,6 +347,8 @@ function App() {
           </div>
         </section>
 
+        {isTouch && <PocketStage />}
+
         {has3D && (
           <Suspense fallback={null}>
             <LaptopStage />
@@ -409,7 +411,7 @@ function App() {
             <p>No colecciono demos. Cada cosa que construyo salió de una necesidad concreta: una preparatoria que llevaba su inventario en papel, un proceso de selección que tardaba días, un gobierno que necesitaba escuchar a sus ciudadanos.</p>
           </div>
 
-          {!has3D && <FeaturedProjects />}
+          {!has3D && !isTouch && <FeaturedProjects />}
 
           <div className="work-stage">
             <aside className="work-rail" aria-hidden="true">

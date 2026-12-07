@@ -391,6 +391,69 @@ main { overflow-x: clip; }
 .laptop-caption p { margin: 0; color: var(--ink-soft); line-height: 1.5; }
 .laptop-caption a { display: inline-block; margin: 14px 18px 0 0; font: 650 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
 @keyframes caption-in { from { opacity: 0; transform: translateY(14px); } }
+/* Phone stage. Base: screens one after another. With scroll-driven animations
+   the screen pins and each project takes it over, in CSS alone. */
+.pocket { border-top: 1px solid var(--ink); view-timeline: --pocket; }
+.pocket-scene { position: relative; display: grid; align-content: center; justify-items: center; min-height: 100svh; padding: 88px 16px 28px; overflow: clip; background: var(--paper); }
+.pocket-scene:nth-child(2) { background: var(--cobalt); }
+.pocket-scene:nth-child(4) { background: var(--ink); }
+.pocket-body { position: relative; display: grid; gap: clamp(16px, 3svh, 36px); width: min(100%, 480px); }
+.pocket h2 { margin: 0 0 8px; font-size: 3.4rem; line-height: 0.95; letter-spacing: -0.06em; }
+.pocket-intro p { margin: 0; line-height: 1.45; }
+.pocket-bands { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pocket-bands li { padding: clamp(11px, 2svh, 20px) 18px; background: var(--cobalt); color: var(--paper); border: 1px solid var(--ink); font: 600 15px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
+.pocket-bands li:nth-child(2) { background: var(--orange); }
+.pocket-bands li:nth-child(3) { background: var(--ink); }
+.pocket-bands li:nth-child(4) { background: #4e4b45; }
+.pocket-ghost { position: absolute; top: 12svh; left: 0; width: max-content; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--paper) 55%, transparent); font-size: 6.5rem; font-weight: 700; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; }
+.pocket-scene:nth-child(3) .pocket-ghost { -webkit-text-stroke-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.pocket-shot { justify-self: center; width: auto; max-width: 100%; height: auto; max-height: 34svh; border: 1px solid var(--ink); box-shadow: 10px 10px 0 var(--orange); }
+.pocket-card { padding: 18px 20px; background: var(--paper); border: 1px solid var(--ink); }
+.pocket-card > span { color: var(--orange); font: 600 10px/1 "IBM Plex Mono", monospace; }
+.pocket-card h3 { margin: 8px 0; font-size: 2rem; line-height: 1; letter-spacing: -0.05em; }
+.pocket-card p { margin: 0; color: var(--ink-soft); line-height: 1.45; }
+.pocket-card a { display: inline-block; margin: 6px 18px 0 0; padding-block: 8px; font: 650 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; }
+.pocket-progress { display: none; }
+@media (max-height: 700px) {
+  .pocket-scene { padding-top: 80px; padding-bottom: 14px; }
+  .pocket h2 { font-size: 2.6rem; }
+  .pocket-shot { max-height: 26svh; }
+  .pocket-card { padding: 12px 16px; }
+  .pocket-card h3 { font-size: 1.5rem; }
+  .pocket-card p, .pocket-intro p { font-size: 0.86rem; }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pocket { height: 520svh; }
+    .pocket-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .pocket-scene { position: absolute; inset: 0; min-height: 0; }
+    .pocket-progress { display: block; position: absolute; z-index: 1; left: 0; bottom: 0; width: 100%; height: 5px; background: var(--orange); transform-origin: left; animation: pocket-fill linear both; animation-timeline: --pocket; animation-range: contain; }
+
+    /* Each project covers the previous screen its own way. */
+    .pocket-project { animation: pocket-rise linear both; animation-timeline: --pocket; animation-range: contain var(--from) contain var(--to); }
+    .pocket-project:nth-child(3) { animation-name: pocket-iris; }
+    .pocket-project:nth-child(4) { animation-name: pocket-swing; }
+    /* The covered screen sinks away behind it. */
+    .pocket-scene:not(:nth-child(4)) > .pocket-body { animation: pocket-sink linear both; animation-timeline: --pocket; animation-range: contain var(--out-from) contain var(--out-to); }
+
+    .pocket-shot { animation: pocket-flip linear both; animation-timeline: --pocket; animation-range: contain var(--from) contain calc(var(--to) + 4%); }
+    .pocket-card { animation: pocket-up linear both; animation-timeline: --pocket; animation-range: contain calc(var(--from) + 8%) contain calc(var(--to) + 6%); }
+    .pocket-ghost { animation: pocket-pan linear both; animation-timeline: --pocket; animation-range: contain var(--from) contain var(--out-to); }
+    .pocket-bands li { --x: 110vw; animation: pocket-slide linear both; animation-timeline: --pocket; animation-range: entry 25% entry 95%; }
+    .pocket-bands li:nth-child(even) { --x: -110vw; }
+  }
+}
+@keyframes pocket-rise { from { translate: 0 101%; } }
+@keyframes pocket-iris { from { clip-path: circle(0% at 50% 62%); } to { clip-path: circle(130% at 50% 62%); } }
+@keyframes pocket-swing { from { translate: 135% 0; rotate: 9deg; } }
+@keyframes pocket-sink { to { scale: 0.78; opacity: 0.15; } }
+@keyframes pocket-flip { from { transform: perspective(900px) translateY(18svh) rotateX(58deg) scale(0.7); opacity: 0; } }
+@keyframes pocket-up { from { translate: 0 22svh; opacity: 0; } }
+@keyframes pocket-pan { from { translate: 60vw 0; } to { translate: -55vw 0; } }
+@keyframes pocket-slide { from { translate: var(--x) 0; } }
+@keyframes pocket-fill { from { scale: 0 1; } }
+
 .content-section { position: relative; min-height: 100vh; padding-block: clamp(80px, 9vw, 130px); border-top: 1px solid var(--line); }
 section[data-reveal="ready"] > * {
   opacity: 0;
@@ -658,6 +721,11 @@ html[data-blueprint="on"] .plot-bracket { stroke: var(--cobalt); }
 .axis-language > i[data-fill="full"] { background: var(--cobalt); }
 .axis-language > i[data-fill="partial"] { background: linear-gradient(to right, var(--cobalt) 67%, rgba(16, 16, 15, 0.12) 67%); }
 .axis-language .axis-meta { text-align: right; letter-spacing: 0.07em; }
+.axis-courses { padding-bottom: 40px; }
+.axis-course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px) 200px; gap: 22px; align-items: center; }
+.axis-course h3 { margin: 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.03em; }
+.axis-course .axis-meta { margin: 0; }
+.axis-course .axis-meta:last-child { text-align: right; }
 
 .contact-section { position: relative; min-height: 90vh; padding-block: clamp(120px, 14vw, 200px); border-top: 1px solid var(--ink); }
 .contact-heading h2 { max-width: 900px; color: var(--cobalt); }
@@ -851,6 +919,8 @@ html[data-blueprint="on"] .section-shell { outline: 1px dashed rgba(23,70,224,.3
   .axis-languages { grid-template-columns: 1fr; gap: 26px; }
   .axis-language { grid-template-columns: 110px 1fr; gap: 16px; }
   .axis-language .axis-meta { grid-column: 2; text-align: left; }
+  .axis-course { grid-template-columns: 1fr; gap: 6px; }
+  .axis-course .axis-meta:last-child { text-align: left; }
   .site-footer { grid-template-columns: 1fr; gap: 10px; }
 }
 

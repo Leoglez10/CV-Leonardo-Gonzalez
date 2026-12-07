@@ -210,7 +210,13 @@ export const projects: Project[] = [
   },
 ];
 
-/** Shown as layered panels at the top of the work section. */
+/** Opening lines of the stage that follows the hero, 3D or flat. */
+export const stageIntro = [
+  { name: 'Soy Leo', text: 'Estudio Ingeniería en Computación en Guadalajara. Abre mi laptop: adentro está lo que he construido.' },
+  { name: 'Todas las capas', text: 'He trabajado en interfaz, lógica, datos e infraestructura. Abajo, en Experiencia, cuento dónde.' },
+];
+
+/** The newest projects: in the stage after the hero, or as panels in #work. */
 export const latestProjects: Project[] = [
   {
     id: 11,
@@ -368,4 +374,11 @@ export const certifications = [
     hours: '82.5 horas',
     description: 'Formación en desarrollo web moderno, arquitectura cliente-servidor y bases de datos relacionales.',
   },
+] as const;
+
+/** Short courses, newest first. */
+export const courses = [
+  { title: 'Introduction to Cybersecurity', by: 'Cisco Networking Academy · Verificable en Credly', when: 'Oct 2026' },
+  { title: 'Learn, Connect, Transform: Databases with Oracle', by: 'Oracle Mexico Development Center', when: 'Nov 2025 — Mar 2026 · 40 h' },
+  { title: 'Habilidades para la Empleabilidad · JobReady', by: 'Wadhwani Foundation', when: 'Sep 2024 · 113 h' },
 ] as const;

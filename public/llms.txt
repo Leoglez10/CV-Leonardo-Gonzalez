@@ -25,6 +25,12 @@ React, TypeScript, JavaScript, Node.js, Python, Tauri, PostgreSQL, SQLite, Docke
 - **Xignis · Guanajuato Nos Une** — Desarrollador frontend (abr 2026). guanajuatonosune.org para el
   gobierno de Guanajuato, con formularios y base de datos de información ciudadana.
 
+## Cursos
+
+- Introduction to Cybersecurity — Cisco Networking Academy (oct 2026), verificable en Credly.
+- Learn, Connect, Transform: Databases with Oracle — Oracle Mexico Development Center (40 h, nov 2025 — mar 2026).
+- Habilidades para la Empleabilidad, JobReady — Wadhwani Foundation (113 h, sep 2024).
+
 ## Proyectos
 
 - [Finanzas](https://leoglez10.github.io/finanzas/): app de escritorio local de finanzas personales (Tauri, Rust, Svelte) con servidor MCP.
